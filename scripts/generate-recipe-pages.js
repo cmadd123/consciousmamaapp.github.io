@@ -309,6 +309,7 @@ ${faqSchemaJson}
   </script>
 
   <link rel="stylesheet" href="/r/style.css">
+  <script src="/static/analytics.js" defer></script>
 </head>
 <body>
   <header class="page-header">
@@ -334,7 +335,7 @@ ${faqSchemaJson}
       <a class="open-in-app" href="${deepLink}" data-fallback="https://apps.apple.com/app/id6758357382">
         Open this recipe in MomRise
       </a>
-      <p class="cta-sub">Free 7-day trial · No credit card</p>
+      <p class="cta-sub">7-day free trial, then $6.99/mo or $69.99/yr · iPhone</p>
     </div>
 
     <section class="ingredients">
@@ -363,7 +364,6 @@ ${faqSchemaJson}
       <p>Plan this for the week — and never lose another recipe.</p>
       <div class="app-buttons">
         <a class="store-btn" href="https://apps.apple.com/app/id6758357382">App Store</a>
-        <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.momrise.app">Google Play</a>
       </div>
     </div>
   </main>
@@ -518,6 +518,7 @@ ${faqSchemaJson}
   <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://momrise.app/r/">
   <link rel="stylesheet" href="/r/style.css">
+  <script src="/static/analytics.js" defer></script>
 </head><body>
   <header class="page-header"><a href="/" class="brand"><span class="brand-mark">MomRise</span></a></header>
   <main class="catalog">

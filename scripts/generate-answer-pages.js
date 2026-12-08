@@ -110,6 +110,7 @@ ${escapeJson(faq)}
   </script>
 
   <link rel="stylesheet" href="/compare/style.css">
+  <script src="/static/analytics.js" defer></script>
 </head>
 <body>
   <header class="page-header">
@@ -133,9 +134,8 @@ ${sections}
       <p>${(a.cta && a.cta.body) || 'MomRise builds a weekly family meal plan and grocery list around your kids’ ages and what they’ll actually eat.'}</p>
       <div class="app-buttons">
         <a class="store-btn" href="${APP_STORE}">App Store</a>
-        <a class="store-btn" href="${PLAY_STORE}">Google Play</a>
       </div>
-      <p class="cta-sub">Free 7-day trial · No credit card · Or try the free <a href="/meal-ideas/">meal-idea generator</a></p>
+      <p class="cta-sub">7-day free trial, then $6.99/mo or $69.99/yr · iPhone · Or try the free <a href="/meal-ideas/">meal-idea generator</a></p>
     </div>
 
     <section class="faq">
@@ -170,6 +170,7 @@ function buildCatalog(items) {
   <link rel="canonical" href="${url}">
   ${ogTags({ url, title: 'Parenting Answers: Feeding Babies & Toddlers', description: desc, type: 'website' })}
   <link rel="stylesheet" href="/compare/style.css">
+  <script src="/static/analytics.js" defer></script>
 </head><body>
   <header class="page-header"><a href="/" class="brand"><span class="brand-mark">MomRise</span></a></header>
   <main class="catalog">

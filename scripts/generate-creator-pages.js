@@ -89,6 +89,7 @@ ${escapeJson(article)}
 ${escapeJson(faq)}
   </script>
   <link rel="stylesheet" href="/for-creators/style.css">
+  <script src="/static/analytics.js" defer></script>
 </head>
 <body>
   <header class="page-header"><a href="/" class="brand"><span class="brand-mark">MomRise</span></a>
@@ -148,6 +149,7 @@ function buildHub(items) {
   <meta property="og:description" content="How family and recipe creators on Instagram and TikTok grow and monetize their audience — plus how to get found by AI.">
   <meta property="og:image" content="https://momrise.app/app_store_assets/brand/momrise-icon-square-512.png">
   <link rel="stylesheet" href="/for-creators/style.css">
+  <script src="/static/analytics.js" defer></script>
 </head><body>
   <header class="page-header"><a href="/" class="brand"><span class="brand-mark">MomRise</span></a>
     <a class="nav-cta" href="/apply/">Become a creator →</a>
