@@ -191,6 +191,34 @@ workflows:
           [ "$CM_BUILD_SKIP" = "true" ] && { echo "Skipped (website-only)"; exit 0; }
           echo "$GOOGLE_SERVICES_JSON" > android/app/google-services.json
 
+      - name: Set up Android signing (write key.properties for gradle)
+        script: |
+          [ "$CM_BUILD_SKIP" = "true" ] && { echo "Skipped (website-only)"; exit 0; }
+          set -e
+          # android/app/build.gradle reads android/key.properties for the release
+          # signingConfig. Without this step storeFile resolves to null and the AAB
+          # builds UNSIGNED (rejected by Play). All vars come from the
+          # `android_signing` environment variable group.
+          #
+          # If Codemagic's built-in Android code signing is used, it exposes the
+          # already-decoded keystore at $CM_KEYSTORE_PATH. Otherwise we decode the
+          # base64 $CM_KEYSTORE that was pasted into the group.
+          if [ -n "$CM_KEYSTORE_PATH" ]; then
+            KEYSTORE_PATH="$CM_KEYSTORE_PATH"
+            echo "Using Codemagic-managed keystore at $KEYSTORE_PATH"
+          else
+            KEYSTORE_PATH="$CM_BUILD_DIR/android/app/upload-keystore.jks"
+            echo "$CM_KEYSTORE" | base64 --decode > "$KEYSTORE_PATH"
+            echo "Decoded CM_KEYSTORE to $KEYSTORE_PATH"
+          fi
+          cat > "$CM_BUILD_DIR/android/key.properties" <<EOF
+          storePassword=$CM_KEYSTORE_PASSWORD
+          keyPassword=$CM_KEY_PASSWORD
+          keyAlias=$CM_KEY_ALIAS
+          storeFile=$KEYSTORE_PATH
+          EOF
+          echo "Wrote android/key.properties (alias=$CM_KEY_ALIAS, storeFile=$KEYSTORE_PATH)"
+
       - name: Get Flutter packages
         script: |
           [ "$CM_BUILD_SKIP" = "true" ] && { echo "Skipped (website-only)"; exit 0; }
