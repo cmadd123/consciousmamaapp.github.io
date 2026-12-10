@@ -84,14 +84,7 @@ class _FeatureWalkthroughWidgetState extends State<FeatureWalkthroughWidget>
         accentColor: Color(0xFFE67E22),
         icon: Icons.menu_book,
       ),
-      // 4. Learning Paths - the differentiator, emotional hook
-      const _PageData(
-        title: 'Potty training? Sleep struggles? We\'ll walk you through it',
-        subtitle: 'Tell us the challenge and we create a day-by-day plan with tips for every step',
-        preview: LearningPathPreview(),
-        accentColor: Color(0xFFEC407A),
-        icon: Icons.route,
-      ),
+      // REMOVED: Learning Paths walkthrough page (feature removed 2026-12 per Haley)
       // 5. Calendar - ties it all together
       const _PageData(
         title: 'Your whole family in one calendar',

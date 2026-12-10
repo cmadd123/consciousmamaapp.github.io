@@ -5,7 +5,6 @@ import '/components/home_nav_bar_widget.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/custom_functions.dart' as functions;
-import '/v2/learning_path/create_learning_path_bottom_sheet/create_learning_path_bottom_sheet_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:percent_indicator/percent_indicator.dart';
 import 'package:provider/provider.dart';
@@ -203,16 +202,7 @@ class _MilstonesWidgetState extends State<MilstonesWidget> {
     return _accomplished.any((a) => a.milestone?.id == milestoneRef.id);
   }
 
-  void _openLearningPathCreation(String milestoneTitle) {
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (context) => CreateLearningPathBottomSheet(
-        initialChallenge: milestoneTitle,
-      ),
-    );
-  }
+  // REMOVED: _openLearningPathCreation (Learning Path feature removed 2026-12 per Haley)
 
   List<SaticMilestonesRecord> _getMilestonesForCategory(ActGoalMilestones category) {
     return _milestones.where((m) => m.actGoal == category).toList();
@@ -579,7 +569,7 @@ class _MilstonesWidgetState extends State<MilstonesWidget> {
                 return maybeAnimate(2 + index, Padding(
                   padding: const EdgeInsets.only(bottom: 8),
                   child: GestureDetector(
-                    onTap: () => _openLearningPathCreation(milestone.title),
+                    // REMOVED: learning-path creation on milestone tap (feature removed 2026-12)
                     child: Container(
                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                       decoration: BoxDecoration(

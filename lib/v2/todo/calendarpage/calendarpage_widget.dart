@@ -476,7 +476,7 @@ class _CalendarpageWidgetState extends State<CalendarpageWidget> with SingleTick
                                       .where('user_ref', isEqualTo: currentUserReference),
                             ),
                             builder: (context, learningSnapshot) {
-                              final learningTasks = learningSnapshot.data ?? _cachedLearningTasks ?? [];
+                              final learningTasks = <LearningPathTasksRecord>[]; // REMOVED: Learning feature (2026-12 per Haley)
 
                           // Debug: log events count for calendar
                           if (events.isNotEmpty) {
@@ -740,8 +740,7 @@ class _CalendarpageWidgetState extends State<CalendarpageWidget> with SingleTick
                             _buildFilterChip('All'),
                             const SizedBox(width: 8.0),
                             _buildFilterChip('Event'),
-                            const SizedBox(width: 8.0),
-                            _buildFilterChip('Learning'),
+                            // REMOVED: Learning filter chip (feature removed 2026-12 per Haley)
                             // REMOVED: Activity filter - feature being replaced
                             // SizedBox(width: 8.0),
                             // _buildFilterChip('Activity'),
@@ -845,7 +844,7 @@ class _CalendarpageWidgetState extends State<CalendarpageWidget> with SingleTick
 
                               // Use stream data if available, fallback to cached data
                               final eventData = eventSnapshot.data ?? _cachedEvents ?? [];
-                              final learningData = learningSnapshot.data ?? _cachedLearningTasks ?? [];
+                              final learningData = <LearningPathTasksRecord>[]; // REMOVED: Learning feature (2026-12 per Haley)
 
                               // Add events/tasks with child info
                               if (eventData.isNotEmpty) {

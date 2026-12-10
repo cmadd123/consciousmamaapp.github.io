@@ -217,8 +217,6 @@ class _HomeHybridWidgetState extends State<HomeHybridWidget>
                                       const SizedBox(width: 16.0),
                                       Expanded(child: Column(children: [
                                         _animatedCard(5, _buildTodosCard(context)),
-                                        const SizedBox(height: 16.0),
-                                        _animatedCard(7, _buildLearningPathCard(context)),
                                       ])),
                                     ],
                                   ),
@@ -242,8 +240,6 @@ class _HomeHybridWidgetState extends State<HomeHybridWidget>
                                 _animatedCard(5, _buildTodosCard(context)),
                                 const SizedBox(height: 16.0),
                                 _animatedCard(6, _buildRoutinesCard(context)),
-                                const SizedBox(height: 16.0),
-                                _animatedCard(7, _buildLearningPathCard(context)),
                                 const SizedBox(height: 16.0),
                                 _animatedCard(7, _buildMilestonesCard(context, sortedChildren)),
                                 const SizedBox(height: 16.0),
@@ -1988,196 +1984,8 @@ class _HomeHybridWidgetState extends State<HomeHybridWidget>
   //   );
   // }
 
-  Widget _buildLearningPathCard(BuildContext context) {
-    // Get today's date boundaries for filtering
-    final now = DateTime.now();
-    final todayStart = DateTime(now.year, now.month, now.day);
-    final todayEnd = DateTime(now.year, now.month, now.day, 23, 59, 59);
-
-    return StreamBuilder<List<LearningPathTasksRecord>>(
-      stream: queryLearningPathTasksRecord(
-        queryBuilder: (q) => q
-            .where('user_ref', isEqualTo: currentUserReference)
-            .where('is_completed', isEqualTo: false)
-            .where('task_time', isGreaterThanOrEqualTo: todayStart)
-            .where('task_time', isLessThanOrEqualTo: todayEnd)
-            .orderBy('task_time')
-            .limit(5),
-      ),
-      builder: (context, taskSnapshot) {
-        final todaysTasks = taskSnapshot.data ?? [];
-        final displayTasks = todaysTasks.take(3).toList();
-        final remainingCount = todaysTasks.length > 3 ? todaysTasks.length - 3 : 0;
-
-        return InkWell(
-          onTap: () => context.pushNamed(LearnPathWidget.routeName),
-          borderRadius: BorderRadius.circular(20.0),
-          child: Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(20.0),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(20.0),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.05),
-                  blurRadius: 10,
-                  offset: const Offset(0, 4),
-                ),
-              ],
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Header row matching Todos card pattern
-                Row(
-                  children: [
-                    Icon(
-                      Icons.school_outlined,
-                      color: FlutterFlowTheme.of(context).primary,
-                      size: 26.0,
-                    ),
-                    const SizedBox(width: 8.0),
-                    Text(
-                      todaysTasks.isEmpty ? "Create a Learning Path" : "Today's Learning",
-                      style: FlutterFlowTheme.of(context).bodyLarge.override(
-                        fontFamily: FFAppState().currentFontFamily,
-                        color: const Color(0xFF5D4E60),
-                        fontSize: 18.0,
-                        fontWeight: FontWeight.w600,
-                        letterSpacing: 0.0,
-                      ),
-                    ),
-                    if (todaysTasks.isNotEmpty) ...[
-                      const SizedBox(width: 8.0),
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 2.0),
-                        decoration: BoxDecoration(
-                          color: FlutterFlowTheme.of(context).primary.withOpacity(0.1),
-                          borderRadius: BorderRadius.circular(14.0),
-                        ),
-                        child: Text(
-                          '${todaysTasks.length}',
-                          style: FlutterFlowTheme.of(context).bodySmall.override(
-                            fontFamily: FFAppState().currentFontFamily,
-                            color: FlutterFlowTheme.of(context).primary,
-                            fontSize: 12.0,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                    ],
-                    const Spacer(),
-                    // Add button
-                    InkWell(
-                      onTap: () => context.pushNamed(LearnPathWidget.routeName),
-                      borderRadius: BorderRadius.circular(14.0),
-                      child: Container(
-                        padding: const EdgeInsets.all(6.0),
-                        decoration: BoxDecoration(
-                          color: FlutterFlowTheme.of(context).primary.withOpacity(0.1),
-                          borderRadius: BorderRadius.circular(14.0),
-                        ),
-                        child: Icon(
-                          Icons.add_rounded,
-                          color: FlutterFlowTheme.of(context).primary,
-                          size: 18.0,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                if (displayTasks.isNotEmpty) ...[
-                  const SizedBox(height: 12.0),
-                  ...displayTasks.map((task) => _buildLearningTaskRow(context, task)),
-                  if (remainingCount > 0)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 4.0),
-                      child: Text(
-                        '+$remainingCount more',
-                        style: FlutterFlowTheme.of(context).bodySmall.override(
-                          fontFamily: FFAppState().currentFontFamily,
-                          color: const Color(0xFF9B8A9E),
-                          fontSize: 12.0,
-                          fontStyle: FontStyle.italic,
-                        ),
-                      ),
-                    ),
-                ],
-              ],
-            ),
-          ),
-        );
-      },
-    );
-  }
-
-  Widget _buildLearningTaskRow(BuildContext context, LearningPathTasksRecord task) {
-    return StreamBuilder<ChildernRecord>(
-      stream: task.childRef != null ? ChildernRecord.getDocument(task.childRef!) : null,
-      builder: (context, childSnapshot) {
-        final childName = childSnapshot.data?.name ?? '';
-        final childColor = childSnapshot.data?.selectedColor ?? FlutterFlowTheme.of(context).primary;
-
-        return Padding(
-          padding: const EdgeInsets.only(bottom: 8.0),
-          child: Row(
-            children: [
-              // Circle indicator (like checkbox in todos) - removed hat icon per user request
-              Container(
-                width: 22.0,
-                height: 22.0,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(
-                    color: FlutterFlowTheme.of(context).primary,
-                    width: 2.0,
-                  ),
-                ),
-              ),
-              const SizedBox(width: 12.0),
-              // Task title
-              Expanded(
-                child: Text(
-                  task.title,
-                  style: FlutterFlowTheme.of(context).bodyMedium.override(
-                    fontFamily: FFAppState().currentFontFamily,
-                    color: const Color(0xFF5D4E60),
-                    fontSize: 14.0,
-                    fontWeight: FontWeight.w500,
-                    letterSpacing: 0.0,
-                  ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-              // Child avatar on the right (like assignee icons in todos)
-              if (childName.isNotEmpty)
-                Container(
-                  width: 22.0,
-                  height: 22.0,
-                  decoration: BoxDecoration(
-                    color: childColor,
-                    shape: BoxShape.circle,
-                  ),
-                  child: Center(
-                    child: Text(
-                      childName[0].toLowerCase(),
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 11.0,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-                ),
-            ],
-          ),
-        );
-      },
-    );
-  }
-
+  // REMOVED: _buildLearningPathCard (Learning Path feature removed 2026-12 per Haley)
+  // REMOVED: _buildLearningTaskRow (Learning Path feature removed 2026-12 per Haley)
   // Helper method to build child milestone progress with 5-part ring
   Widget _buildChildMilestoneProgress(BuildContext context, ChildernRecord child) {
     return StreamBuilder<List<ChildrenAccomlishedMilestonesRecord>>(

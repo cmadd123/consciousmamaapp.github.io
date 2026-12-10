@@ -835,93 +835,10 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
             ),
           ),
         ),
-        FFRoute(
-          name: LearnPathWidget.routeName,
-          path: LearnPathWidget.routePath,
-          builder: (context, params) => const LearnPathWidget(),
-        ),
-        FFRoute(
-          name: LearnPathSteponeWidget.routeName,
-          path: LearnPathSteponeWidget.routePath,
-          builder: (context, params) => const LearnPathSteponeWidget(),
-        ),
-        FFRoute(
-          name: LearnPathSteponStep2Widget.routeName,
-          path: LearnPathSteponStep2Widget.routePath,
-          builder: (context, params) => LearnPathSteponStep2Widget(
-            aiTextField: params.getParam(
-              'aiTextField',
-              ParamType.String,
-            ),
-          ),
-        ),
-        FFRoute(
-          name: LearnPathSteponStep3Widget.routeName,
-          path: LearnPathSteponStep3Widget.routePath,
-          builder: (context, params) => LearnPathSteponStep3Widget(
-            aiTextFiled: params.getParam(
-              'aiTextFiled',
-              ParamType.String,
-            ),
-            selectedChild: params.getParam(
-              'selectedChild',
-              ParamType.DocumentReference,
-              isList: false,
-              collectionNamePath: ['childern'],
-            ),
-          ),
-        ),
-        FFRoute(
-          name: LearnPathSteponStep4Widget.routeName,
-          path: LearnPathSteponStep4Widget.routePath,
-          builder: (context, params) => LearnPathSteponStep4Widget(
-            childerRef: params.getParam(
-              'childerRef',
-              ParamType.DocumentReference,
-              isList: false,
-              collectionNamePath: ['childern'],
-            ),
-            aiTextField: params.getParam(
-              'aiTextField',
-              ParamType.String,
-            ),
-            frequanceTime: params.getParam(
-              'frequanceTime',
-              ParamType.String,
-            ),
-          ),
-        ),
-        FFRoute(
-          name: LoadinglearnPathWidget.routeName,
-          path: LoadinglearnPathWidget.routePath,
-          builder: (context, params) => const LoadinglearnPathWidget(),
-        ),
-        FFRoute(
-          name: LearnPathDetialsWidget.routeName,
-          path: LearnPathDetialsWidget.routePath,
-          builder: (context, params) => LearnPathDetialsWidget(
-            leRef: params.getParam(
-              'leRef',
-              ParamType.DocumentReference,
-              isList: false,
-              collectionNamePath: ['learning_path'],
-            ),
-          ),
-        ),
-        FFRoute(
-          name: EditeLearningPathtaskWidget.routeName,
-          path: EditeLearningPathtaskWidget.routePath,
-          asyncParams: {
-            'learingTask': getDoc(
-                ['learning_path_tasks'], LearningPathTasksRecord.fromSnapshot),
-          },
-          builder: (context, params) => EditeLearningPathtaskWidget(
-            learingTask: params.getParam(
-              'learingTask',
-              ParamType.Document,
-            ),
-          ),
-        ),
+        // REMOVED: Learning Path routes (feature removed 2026-12 per Haley) —
+        // LearnPath, LearnPathStepone/Step2/Step3/Step4, LoadinglearnPath,
+        // LearnPathDetials, EditeLearningPathtask. Screens remain in
+        // lib/v2/learning_path/ as dead code but are no longer reachable.
         FFRoute(
           name: ActivitiesV2Widget.routeName,
           path: ActivitiesV2Widget.routePath,
@@ -960,11 +877,7 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
             ),
           ),
         ),
-        FFRoute(
-          name: LoadinglearnPathCopyWidget.routeName,
-          path: LoadinglearnPathCopyWidget.routePath,
-          builder: (context, params) => const LoadinglearnPathCopyWidget(),
-        ),
+        // REMOVED: LoadinglearnPathCopy route (Learning Path feature removed 2026-12)
         // REMOVED: KindofActivityCopyCopyWidget - duplicate from activitiesv3 (use v2/activites instead)
         FFRoute(
           name: EditetASKWidget.routeName,
@@ -1079,11 +992,7 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
             ),
           ),
         ),
-        FFRoute(
-          name: PopupWidget.routeName,
-          path: PopupWidget.routePath,
-          builder: (context, params) => const PopupWidget(),
-        ),
+        // REMOVED: Popup route (orphan learning-path complete-task popup; feature removed 2026-12)
         FFRoute(
           name: WeekPlanItemBoxTabCopyWidget.routeName,
           path: WeekPlanItemBoxTabCopyWidget.routePath,
