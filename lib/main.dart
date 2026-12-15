@@ -14,7 +14,7 @@ import 'auth/firebase_auth/auth_util.dart';
 import 'backend/backend.dart';
 import 'backend/firebase/firebase_config.dart';
 import 'flutter_flow/flutter_flow_util.dart';
-import 'v2/seasonal/independence_day_overlay.dart';
+import 'v2/seasonal/christmas_overlay.dart';
 import 'custom_code/widgets/annotation_overlay.dart';
 import 'flutter_flow/internationalization.dart';
 import 'flutter_flow/share_intent_handler.dart';
@@ -303,7 +303,7 @@ class _MyAppState extends State<MyApp> {
       themeMode: _themeMode,
       builder: (context, child) => AnnotationOverlay(
         child:
-            IndependenceDayOverlay(child: child ?? const SizedBox.shrink()),
+            ChristmasOverlay(child: child ?? const SizedBox.shrink()),
       ),
       routerConfig: _router,
     );
