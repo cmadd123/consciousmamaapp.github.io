@@ -221,9 +221,7 @@ class _HomeHybridWidgetState extends State<HomeHybridWidget>
                                     ],
                                   ),
                                   const SizedBox(height: 16.0),
-                                  // Milestones — full width
-                                  _animatedCard(7, _buildMilestonesCard(context, sortedChildren)),
-                                  const SizedBox(height: 16.0),
+                                  // Milestones card removed from home 2026-12-16 (still reachable from the child profile)
                                 ],
                               );
                             }
@@ -240,8 +238,6 @@ class _HomeHybridWidgetState extends State<HomeHybridWidget>
                                 _animatedCard(5, _buildTodosCard(context)),
                                 const SizedBox(height: 16.0),
                                 _animatedCard(6, _buildRoutinesCard(context)),
-                                const SizedBox(height: 16.0),
-                                _animatedCard(7, _buildMilestonesCard(context, sortedChildren)),
                                 const SizedBox(height: 16.0),
                                 _animatedCard(8, _buildHelpfulDocsCard(context)),
                                 const SizedBox(height: 16.0),

@@ -202,7 +202,6 @@ class _MilstonesWidgetState extends State<MilstonesWidget> {
     return _accomplished.any((a) => a.milestone?.id == milestoneRef.id);
   }
 
-  // REMOVED: _openLearningPathCreation (Learning Path feature removed 2026-12 per Haley)
 
   List<SaticMilestonesRecord> _getMilestonesForCategory(ActGoalMilestones category) {
     return _milestones.where((m) => m.actGoal == category).toList();
@@ -430,15 +429,6 @@ class _MilstonesWidgetState extends State<MilstonesWidget> {
                       color: const Color(0xC2000000),
                     ),
                   ),
-                  const SizedBox(height: 6),
-                  Text(
-                    'Tap a milestone to turn it into a learning path.',
-                    style: FlutterFlowTheme.of(context).bodySmall.override(
-                      fontFamily: FFAppState().currentFontFamily,
-                      color: FlutterFlowTheme.of(context).secondaryText,
-                      fontStyle: FontStyle.italic,
-                    ),
-                  ),
                 ],
               ),
             ),
@@ -569,7 +559,13 @@ class _MilstonesWidgetState extends State<MilstonesWidget> {
                 return maybeAnimate(2 + index, Padding(
                   padding: const EdgeInsets.only(bottom: 8),
                   child: GestureDetector(
-                    // REMOVED: learning-path creation on milestone tap (feature removed 2026-12)
+                    // Tapping anywhere on the row checks/unchecks the milestone.
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => _toggleMilestoneCompletion(
+                      milestoneRef: milestone.reference,
+                      category: milestone.category,
+                      currentlyCompleted: isCompleted,
+                    ),
                     child: Container(
                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                       decoration: BoxDecoration(
@@ -578,17 +574,10 @@ class _MilstonesWidgetState extends State<MilstonesWidget> {
                       ),
                       child: Row(
                         children: [
-                          GestureDetector(
-                            onTap: () => _toggleMilestoneCompletion(
-                              milestoneRef: milestone.reference,
-                              category: milestone.category,
-                              currentlyCompleted: isCompleted,
-                            ),
-                            child: Icon(
-                              isCompleted ? Icons.check_box : Icons.check_box_outline_blank,
-                              color: color,
-                              size: 24,
-                            ),
+                          Icon(
+                            isCompleted ? Icons.check_box : Icons.check_box_outline_blank,
+                            color: color,
+                            size: 24,
                           ),
                           const SizedBox(width: 12),
                           Expanded(
@@ -602,11 +591,6 @@ class _MilstonesWidgetState extends State<MilstonesWidget> {
                                     : FlutterFlowTheme.of(context).primaryText,
                               ),
                             ),
-                          ),
-                          Icon(
-                            Icons.chevron_right,
-                            color: color.withOpacity(0.6),
-                            size: 20,
                           ),
                         ],
                       ),

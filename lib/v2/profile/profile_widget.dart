@@ -102,10 +102,9 @@ class _ProfileWidgetState extends State<ProfileWidget> with TickerProviderStateM
               width: double.infinity,
               height: double.infinity,
               stops: const [0.0, 1.0],
-              begin: const AlignmentDirectional(0.0, 1.0),
-              end: const AlignmentDirectional(0, -1.0),
-              fallbackStart: const Color(0xFFECE5E5),
-              fallbackEnd: const Color(0xFFEDFFFD),
+              // Same top-to-bottom gradient and colors as Home, Todos, etc.
+              begin: const AlignmentDirectional(0.0, -1.0),
+              end: const AlignmentDirectional(0, 1.0),
               child: SafeArea(
                 child: SingleChildScrollView(
                   child: Column(
@@ -1602,8 +1601,8 @@ class _ProfileWidgetState extends State<ProfileWidget> with TickerProviderStateM
                     begin: const Alignment(0, -1),
                     end: const Alignment(0, 1),
                     colors: [
-                      const Color(0xFFEDFFFD).withValues(alpha: 0.0),
-                      const Color(0xFFEDFFFD),
+                      const Color(0xFFFFE9E1).withValues(alpha: 0.0),
+                      const Color(0xFFFFE9E1),
                     ],
                   ),
                 ),
