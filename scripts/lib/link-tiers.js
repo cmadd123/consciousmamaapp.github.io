@@ -24,16 +24,24 @@ const CLUSTER_OF = {
   'Food safety': 'planning', 'Meal planning apps': 'planning',
 };
 
-// Pillars = the page in each cluster with the most Search Console impressions (16 months to
-// 2026-12-26), except "planning", where the pillar is the page closest to the product.
+// Pillars = the page in each cluster with the most non-brand Search Console impressions.
+// scripts/seo/pick-pillars.js re-picks them from fresh data into data/link-pillars.json, which
+// overrides the defaults below. Clusters marked pin: true keep their pillar regardless ("planning"
+// is pinned to the page closest to the product, not the one with the most impressions).
 const CLUSTERS = {
   nutrition: { label: 'toddler nutrition', pillar: '/answers/how-much-milk-should-a-toddler-drink/' },
   solids: { label: 'starting solids', pillar: '/compare/baby-led-weaning-vs-purees/' },
   picky: { label: 'picky eating', pillar: '/answers/toddler-wont-eat-dinner/' },
-  planning: { label: 'family meal planning', pillar: '/answers/how-to-meal-plan-with-a-toddler/', up: { url: '/meal-ideas/', title: 'Free meal-idea generator' } },
+  planning: { label: 'family meal planning', pillar: '/answers/how-to-meal-plan-with-a-toddler/', pin: true, up: { url: '/meal-ideas/', title: 'Free meal-idea generator' } },
   routines: { label: 'baby and toddler routines', pillar: null, up: { url: '/meal-ideas/', title: 'Free meal-idea generator' } },
   creators: { label: 'creator income', pillar: '/for-creators/affiliate-marketing-food-creators/', up: { url: '/apply/', title: 'Apply to the MomRise creator program' } },
 };
+
+// Apply data/link-pillars.json (if present) over the defaults.
+try {
+  const picked = read('link-pillars.json').pillars || {};
+  for (const [k, url] of Object.entries(picked)) if (CLUSTERS[k] && !CLUSTERS[k].pin && url) CLUSTERS[k].pillar = url;
+} catch { /* no picks yet: keep the defaults */ }
 
 let PAGES = null; // [{ url, title, cluster }]
 function pages() {
@@ -78,4 +86,4 @@ function tierHtml(url, escapeHtml, opts) {
     </section>`;
 }
 
-module.exports = { tierLinks, tierHtml, CLUSTERS };
+module.exports = { tierLinks, tierHtml, CLUSTERS, pages };

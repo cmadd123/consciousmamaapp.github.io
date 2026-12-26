@@ -658,7 +658,7 @@
   },
   {
     "published": "2026-11-25",
-    "updated": "2026-11-25",
+    "updated": "2026-12-26",
     "disclaimer": "General educational information, not medical advice. Every child is different — talk with your pediatrician or a registered dietitian about your child’s growth, diet, allergies, or feeding concerns.",
     "slug": "choking-hazards-by-age",
     "question": "Which foods are choking hazards, and until what age?",
@@ -799,6 +799,10 @@
       {
         "q": "What are good low-risk foods for a new eater?",
         "a": "Soft foods that mash easily — ripe avocado or banana, well-cooked sweet potato, soft-cooked vegetables, shredded tender meat, and thinly spread nut butter — prepared in a size and shape that suits your child’s skills [2, 4]."
+      },
+      {
+        "q": "Are raisins a choking hazard?",
+        "a": "Yes. Raisins and other dried fruit are on the list of common choking hazards for young children [2]. Ask your pediatrician when your child is ready for them."
       }
     ],
     "related": [
@@ -1643,7 +1647,7 @@
   },
   {
     "published": "2026-11-25",
-    "updated": "2026-11-25",
+    "updated": "2026-12-26",
     "disclaimer": "General educational information, not medical advice. Every child is different — talk with your pediatrician or a registered dietitian about your child’s growth, diet, allergies, or feeding concerns.",
     "slug": "how-much-milk-should-a-toddler-drink",
     "question": "How much milk should a toddler drink?",
@@ -1759,6 +1763,18 @@
       {
         "q": "When should my toddler stop drinking milk from a bottle?",
         "a": "Guidance is to finish moving off the bottle between 12 and 18 months, offering milk in a cup instead [5]."
+      },
+      {
+        "q": "How much milk should a 1-year-old drink?",
+        "a": "About 2 cups (16 oz) of plain whole milk a day, per the AAP [1]. A 2019 expert consensus puts the range at 2 to 3 cups (16 to 24 oz) [2]."
+      },
+      {
+        "q": "How much milk should a 2-year-old drink?",
+        "a": "Up to about 2 cups (16 oz) a day of plain low-fat (1%) or skim milk, per the 2019 expert consensus [2]. The AAP’s parent page lists 16 to 24 oz for ages 2 to 5 [1]."
+      },
+      {
+        "q": "When do toddlers stop drinking milk?",
+        "a": "They don’t need to stop. Milk stays a normal drink through the preschool years, at about 2 to 2½ cups a day [2]. What changes is the bottle, which is best phased out between 12 and 18 months [5], and the type: low-fat or skim from age 2 [1, 2]."
       }
     ],
     "related": [
@@ -4518,7 +4534,7 @@
   },
   {
     "published": "2026-11-26",
-    "updated": "2026-11-26",
+    "updated": "2026-12-26",
     "disclaimer": "General educational information, not medical advice. Every child is different — talk with your pediatrician or a registered dietitian about your child’s growth, diet, allergies, or feeding concerns.",
     "slug": "how-much-water-should-a-toddler-drink",
     "question": "How much water should a baby or toddler drink?",
@@ -4668,6 +4684,18 @@
       {
         "q": "Should I wake my toddler to give water?",
         "a": "No. Offer water regularly through the day, especially in hot weather and after active play, and let your toddler drink to thirst."
+      },
+      {
+        "q": "How much water should a 1-year-old drink?",
+        "a": "From 12 to 24 months, the AAP suggests 8 to 32 ounces (1 to 4 cups) of water a day, alongside about 16 oz of whole milk [1]."
+      },
+      {
+        "q": "How much water should a 10-month-old drink?",
+        "a": "From 6 to 12 months, about 4 to 8 ounces (½ to 1 cup) a day, offered in a cup with meals [1]. Breast milk or formula is still the main drink [1]."
+      },
+      {
+        "q": "How much water should a 2-year-old drink?",
+        "a": "From 2 to 5 years, the AAP suggests 8 to 40 ounces (1 to 5 cups) of water a day [1]. Offer more in hot weather or after active play."
       }
     ],
     "related": [
@@ -4894,7 +4922,7 @@
   },
   {
     "published": "2026-11-26",
-    "updated": "2026-11-26",
+    "updated": "2026-12-26",
     "disclaimer": "General educational information, not medical advice. Every child is different — talk with your pediatrician or a registered dietitian about your child’s growth, diet, allergies, or feeding concerns.",
     "slug": "when-can-babies-have-honey",
     "question": "When can babies have honey?",
@@ -5054,6 +5082,14 @@
       {
         "q": "Is corn syrup safe for babies?",
         "a": "The AAP botulism page we reviewed doesn’t address corn syrup. Babies don’t need any added sweeteners, so the simplest choice is to avoid them and ask your pediatrician about specific products."
+      },
+      {
+        "q": "Can 1-year-olds have honey?",
+        "a": "Yes. Honey is considered safe from 12 months [1]. It’s still a sweetener, so keep it small: CDC advises no added sugars before 24 months [2]."
+      },
+      {
+        "q": "Can newborns or infants have honey?",
+        "a": "No. Babies under 12 months shouldn’t have honey in any form, including on a pacifier or in food, because of the risk of infant botulism [1, 2]."
       }
     ],
     "related": [

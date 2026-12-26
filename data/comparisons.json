@@ -666,8 +666,12 @@
         "a": "Common guidance is to introduce a cup around 6 months, when solids start, and aim to finish moving off the bottle between 12 and 18 months [1, 2]. Starting a straw or open cup early makes the transition smoother."
       },
       {
-        "q": "Are hard-spout sippy cups bad?",
+        "q": "Are sippy cups bad for toddlers?",
         "a": "They're fine as a short learning step, but the AAP suggests avoiding valved sippy cups because they make a child suck like a bottle, and all-day sipping of milk or juice from any cup raises cavity risk [1]. Straw and open cups are better for daily drinking."
+      },
+      {
+        "q": "Are valve straws bad for toddlers?",
+        "a": "The sources we checked don’t address valved straw cups specifically. The AAP’s concern with valved sippy cups is that the valve makes a child suck as from a bottle [1], so a free-flow straw or an open cup is the safer bet for everyday drinking. Whatever the cup, offer water between meals rather than all-day milk or juice [1]."
       },
       {
         "q": "What about open cups?",
@@ -702,7 +706,7 @@
       }
     ],
     "published": "2026-08-15",
-    "updated": "2026-11-25"
+    "updated": "2026-12-26"
   },
   {
     "slug": "potty-training-child-led-vs-3-day-method",
