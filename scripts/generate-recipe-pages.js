@@ -82,6 +82,11 @@ function isoDuration(minutes) {
   return `PT${m}M`;
 }
 
+// The recipe card MomRise owns (scripts/pinterest/make_cards.py).
+function ownImage(slug) {
+  return `https://momrise.app/r/${slug}/pin.png`;
+}
+
 function slugFor(recipe, docId) {
   const shortId = docId.slice(-6);
   return `${kebab(recipe.recipe_name)}-${shortId}` || `recipe-${shortId}`;
@@ -183,7 +188,10 @@ function buildSchema(recipe, slug) {
     '@context': 'https://schema.org',
     '@type': 'Recipe',
     name: recipe.recipe_name || 'Recipe',
-    image: recipe.image_url ? [recipe.image_url] : [],
+    // MomRise-owned recipe card, never recipe.image_url: those hotlink the
+    // source blogger's copyrighted photo. Cards are rendered by
+    // scripts/pinterest/make_cards.py (run it after this script).
+    image: [ownImage(slug)],
     description: truncate(recipe.recipe_name + (recipe.meal_typ ? ` — ${recipe.meal_typ}` : ''), 200),
     // Credit the original creator, not MomRise — these recipes are adapted
     // from third-party sites (see isBasedOn below).
@@ -265,7 +273,7 @@ function buildFaqSchema(faqs) {
 
 function buildPage(recipe, slug, docId) {
   const name = escapeHtml(recipe.recipe_name || 'Recipe');
-  const image = escapeHtml(recipe.image_url || '');
+  const image = escapeHtml(ownImage(slug)); // see buildSchema: never the blogger photo
   const description = escapeHtml(truncate(`${recipe.recipe_name || 'Recipe'} from MomRise — meal-plan it in one tap.`, 200));
   const ingredients = (Array.isArray(recipe.ingredients) ? recipe.ingredients : []).filter(Boolean);
   const instructions = (Array.isArray(recipe.CookingInstructions) ? recipe.CookingInstructions : []).filter(Boolean);
@@ -319,7 +327,6 @@ ${faqSchemaJson}
   </header>
 
   <main class="recipe">
-    ${image ? `<div class="hero"><img src="${image}" alt="${name}" loading="eager"></div>` : ''}
 
     <h1>${name}</h1>
 
@@ -493,7 +500,7 @@ ${faqSchemaJson}
 
     const slug = slugFor(renderRecipe, doc.id);
     const html = buildPage(renderRecipe, slug, doc.id);
-    catalog.push({ slug, name: recipe.recipe_name, image: recipe.image_url || '' });
+    catalog.push({ slug, name: recipe.recipe_name, image: `/r/${slug}/pin.png` });
 
     if (dryRun) {
       console.log(`  ⇢ would write r/${slug}/index.html  (${html.length} bytes)`);

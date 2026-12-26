@@ -58,6 +58,14 @@ jobs:
       - name: Regenerate answer pages
         run: node scripts/generate-answer-pages.js
 
+      - name: Recipe cards + strip third-party photos from recipe pages
+        # Every recipe page gets a MomRise-owned card (r/<slug>/pin.png) and
+        # its images point at it, never at the source blogger's photo.
+        # Runs before the meal-idea index so that index picks up the cards.
+        run: |
+          pip install --quiet pillow==11.*
+          python scripts/pinterest/make_cards.py
+
       - name: Rebuild meal-idea generator index (from published recipes)
         run: node scripts/generate-meal-index.js
 

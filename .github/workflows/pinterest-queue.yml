@@ -1,0 +1,67 @@
+# Weekly: propose the next batch of Pinterest pins as a pull request against
+# the `pinterest-state` branch. A person reviews the card previews and merges
+# the PR to approve (Pinterest requires a human to choose each scheduled pin).
+# State lives on `pinterest-state`, never on main, so this never triggers the
+# Codemagic app build. See scripts/pinterest/README.md.
+name: Pinterest — queue weekly batch
+
+on:
+  schedule:
+    - cron: "0 14 * * 1"   # Mondays 14:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: pinterest-state
+  cancel-in-progress: false
+
+jobs:
+  queue:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check out (or create) the pinterest-state branch
+        run: |
+          if git ls-remote --exit-code --heads origin pinterest-state >/dev/null; then
+            git clone --depth 1 --branch pinterest-state "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" state
+          else
+            mkdir state && cd state && git init -b pinterest-state
+            git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+            printf '# Pinterest pipeline state\n\nbatches/ = approved pins (merged PRs). posted.json = what has been posted.\nskip.txt = slugs never to propose.\n' > README.md
+            echo '[]' > posted.json
+            printf '# one recipe slug per line: never propose these\n' > skip.txt
+            git add -A
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Initialize Pinterest pipeline state"
+            git push origin pinterest-state
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow==11.*
+
+      - name: Build next batch
+        env:
+          PINTEREST_BOARD_ID: ${{ secrets.PINTEREST_BOARD_ID }}
+          PINTEREST_BOARD_MAP: ${{ secrets.PINTEREST_BOARD_MAP }}
+          PIN_BATCH_SIZE: ${{ vars.PIN_BATCH_SIZE || '14' }}
+        run: python scripts/pinterest/queue.py state
+
+      - name: Open approval pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd state
+          if [ -z "$(git status --porcelain batches)" ]; then echo "Nothing new to queue."; exit 0; fi
+          BR="pinterest-batch-$(date -u +%Y-%m-%d)"
+          git checkout -b "$BR"
+          git add batches
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Pinterest batch $(date -u +%Y-%m-%d)"
+          git push origin "$BR"
+          gh pr create --repo "${{ github.repository }}" --base pinterest-state --head "$BR" \
+            --title "Pinterest batch $(date -u +%Y-%m-%d) — review and merge to approve" \
+            --body-file BATCH.md

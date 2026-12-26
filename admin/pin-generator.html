@@ -326,6 +326,8 @@
       return `https://momrise.app/r/${slug}/?${params.toString()}`;
     }
 
+    const cardUrl = (recipe, docId) => `https://momrise.app/r/${slugFor(recipe, docId)}/pin.png`;
+
     function pinterestSaveUrl(recipe, docId) {
       const url = buildPinUrl(recipe, docId);
       const dest = $('destSelect').value;
@@ -334,13 +336,12 @@
       const description = dest === 'appstore'
         ? `Plan your week of meals in MomRise. Recipe imports + grocery list in one tap. Free 7-day trial.`
         : `${recipe.recipe_name} — plan it in one tap with MomRise.`;
-      // Prefer the magazine-style pin we generated (1000x1500, MomRise
-       // brand area, source attribution baked in). Falls back to the
-       // source blog's image_url if the magazine version hasn't been
-       // uploaded yet (see scripts/upload-pin-images.js).
+      // Always the MomRise-owned recipe card (scripts/pinterest/make_cards.py).
+      // Never recipe.image_url or magazine_pin_url: both are built from the
+      // source blogger's copyrighted photo.
       const params = new URLSearchParams({
         url,
-        media: recipe.magazine_pin_url || recipe.image_url || '',
+        media: cardUrl(recipe, docId),
         description,
       });
       return `https://www.pinterest.com/pin/create/button/?${params.toString()}`;
@@ -372,14 +373,14 @@
         const pinUrl = pinterestSaveUrl(r, r.id);
         return `
           <div class="card">
-            ${r.image_url ? `<img class="card-image" src="${esc(r.image_url)}" alt="" loading="lazy">` : `<div class="card-image"></div>`}
+            <img class="card-image" src="${esc(cardUrl(r, r.id))}" alt="" loading="lazy">
             <div class="card-body">
               <h3 class="card-name">${esc(r.recipe_name)}</h3>
               <div class="card-meta">${esc(r.meal_typ || '—')}</div>
               <div class="card-url">${esc(url)}</div>
               <div class="card-actions">
                 <button data-url="${esc(url)}" data-action="copy">Copy URL</button>
-                <a href="${esc(r.image_url || '#')}" target="_blank" rel="noopener">Image</a>
+                <a href="${esc(cardUrl(r, r.id))}" target="_blank" rel="noopener">Image</a>
                 <a class="primary" href="${esc(pinUrl)}" target="_blank" rel="noopener">Pin it</a>
               </div>
             </div>

@@ -1,0 +1,63 @@
+# Daily: post the next few APPROVED pins (merged into `pinterest-state`)
+# through the official Pinterest API v5. Skips quietly until the Pinterest
+# secrets exist. See scripts/pinterest/README.md.
+name: Pinterest — publish approved pins
+
+on:
+  schedule:
+    - cron: "0 15 * * *"   # daily 15:00 UTC
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Print what would post, post nothing"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pinterest-state
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check prerequisites
+        id: pre
+        env:
+          HAS_TOKEN: ${{ secrets.PINTEREST_REFRESH_TOKEN != '' }}
+        run: |
+          if ! git ls-remote --exit-code --heads origin pinterest-state >/dev/null; then
+            echo "No pinterest-state branch yet (run the queue workflow first)."; echo "go=false" >> "$GITHUB_OUTPUT"
+          elif [ "$HAS_TOKEN" != "true" ]; then
+            echo "Pinterest secrets not set yet; skipping."; echo "go=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - if: steps.pre.outputs.go == 'true'
+        run: git clone --depth 1 --branch pinterest-state "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" state
+
+      - if: steps.pre.outputs.go == 'true'
+        name: Post approved pins
+        env:
+          PINTEREST_APP_ID: ${{ secrets.PINTEREST_APP_ID }}
+          PINTEREST_APP_SECRET: ${{ secrets.PINTEREST_APP_SECRET }}
+          PINTEREST_REFRESH_TOKEN: ${{ secrets.PINTEREST_REFRESH_TOKEN }}
+          PINS_PER_RUN: ${{ vars.PINS_PER_RUN || '2' }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+        run: python scripts/pinterest/publish.py state
+
+      - if: always() && steps.pre.outputs.go == 'true'
+        name: Record what was posted
+        run: |
+          cd state
+          if [ -n "$(git status --porcelain posted.json)" ]; then
+            git add posted.json
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Pinterest: posted $(date -u +%Y-%m-%d)"
+            git push origin pinterest-state
+          fi
