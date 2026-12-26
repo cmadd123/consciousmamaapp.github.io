@@ -41,9 +41,8 @@ SHOTS = [
      "Never miss a playdate", "or the pediatrician."),
     ("1000004280.png", "05_milestones",
      "Every first,", "remembered."),
-    ("1000004282.png", "06_learning_path",
-     "Turn milestones", "into learning."),
-    ("1000004284.png", "07_routines",
+    # 06_learning_path dropped 2026-12-26: Learning Path feature removed from the app.
+    ("1000004284.png", "06_routines",
      "Everything", "in one place."),
 ]
 
