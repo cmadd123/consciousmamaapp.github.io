@@ -10,6 +10,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { tierHtml } = require('./lib/link-tiers');
 
 const repoRoot = path.resolve(__dirname, '..');
 const dataPath = path.join(repoRoot, 'data', 'creator-guides.json');
@@ -117,6 +118,7 @@ ${escapeJson(faq)}
     <section class="faq">
       <h2>Frequently asked questions</h2>${faqs}
     </section>
+    ${tierHtml(`/for-creators/${g.slug}/`, escapeHtml, { exclude: related.map((r) => `/for-creators/${r.slug}/`) })}
     ${relatedHtml}
   </main>
 

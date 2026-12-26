@@ -31,6 +31,7 @@ const {
   escapeHtml, escapeJson, truncate, stripRefs, withRefs,
   bylineHtml, sourcesHtml, articleLd, faqLd, relatedHtml, ogTags,
 } = require('./lib/aeo-shared');
+const { tierHtml } = require('./lib/link-tiers');
 const { loadAppGraph, buildRoundupPage, validateRoundup } = require('./lib/app-roundup');
 
 const repoRoot = path.resolve(__dirname, '..');
@@ -76,7 +77,8 @@ function buildPage(c) {
         <p>${r(f.a, 'faq')}</p>
       </div>`).join('');
 
-  const related = relatedHtml(c.related, 'Related parenting answers');
+  const related = tierHtml(`/compare/${c.slug}/`, escapeHtml, { exclude: (c.related || []).map((x) => x.url) })
+    + relatedHtml(c.related, 'Related parenting answers');
 
   return `<!DOCTYPE html>
 <html lang="en">

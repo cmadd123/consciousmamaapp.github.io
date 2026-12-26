@@ -27,6 +27,7 @@ const {
   escapeHtml, escapeJson, truncate, stripRefs, withRefs,
   bylineHtml, sourcesHtml, articleLd, faqLd, relatedHtml, ogTags,
 } = require('./lib/aeo-shared');
+const { tierHtml } = require('./lib/link-tiers');
 
 const repoRoot = path.resolve(__dirname, '..');
 const dataPath = path.join(repoRoot, 'data', 'answers.json');
@@ -142,6 +143,7 @@ ${sections}
       <h2>Frequently asked questions</h2>${faqs}
     </section>
 
+    ${tierHtml(`/answers/${a.slug}/`, escapeHtml, { exclude: (a.related || []).map((x) => x.url) })}
     ${relatedHtml(a.related, 'Related')}
     ${a.disclaimer ? `<p class="disclaimer">${escapeHtml(a.disclaimer)}</p>` : ''}
     ${sourcesHtml(src)}
